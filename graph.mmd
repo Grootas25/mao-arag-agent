@@ -1,0 +1,46 @@
+graph TD
+    START((Start)) --> Orchestrator
+    
+    subgraph Brain ["The Brain (Hub)"]
+        Orchestrator["🧠 Orchestrator<br/>(ผู้ควบคุมและตัดสินใจ)"]
+    end
+
+    subgraph WorkerTools ["Worker Tools (Spokes)"]
+        Chitchat["💬 Chitchat Node<br/>(คุยเล่น)"]
+        Rewrite["✍️ Rewrite Node<br/>(ปรับปรุงคำถาม)"]
+        Decompose["🧩 Decompose Node<br/>(แตกประเด็น)"]
+        Search["🌐 Search Node<br/>(ค้นหา Web + Local)"]
+        Calculate["🧮 Calculate Node<br/>(เครื่องคิดเลข)"]
+        Generate["📝 Generate Node<br/>(สรุปคำตอบ)"]
+    end
+
+    subgraph Evaluation ["Evaluation"]
+        Reward["🏆 Reward Node<br/>(ให้คะแนน)"]
+        END((End))
+    end
+
+    %% เส้นทางสั่งการ (Routing)
+    Orchestrator -- "ทักทาย" --> Chitchat
+    Orchestrator -- "คำถามงง/หาไม่เจอ" --> Rewrite
+    Orchestrator -- "ซับซ้อน/หลายตัวแปร" --> Decompose
+    Orchestrator -- "ขาดข้อมูล" --> Search
+    Orchestrator -- "เจอตัวเลขแล้ว" --> Calculate
+    Orchestrator -- "ข้อมูลครบแล้ว" --> Generate
+
+    %% เส้นทางวนกลับ (Feedback Loop)
+    Rewrite -.-> Orchestrator
+    Decompose -.-> Orchestrator
+    Search -.-> Orchestrator
+    Calculate -.-> Orchestrator
+
+    %% เส้นทางจบงาน
+    Chitchat --> Reward
+    Generate --> Reward
+    Reward --> END
+
+    %% Styling
+    style Orchestrator fill:#ff9f43,stroke:#333,stroke-width:4px,color:white
+    style Search fill:#54a0ff,stroke:#333,color:white
+    style Calculate fill:#00d2d3,stroke:#333,color:white
+    style Generate fill:#10ac84,stroke:#333,color:white
+    style Reward fill:#ee5253,stroke:#333,color:white
